@@ -51,6 +51,16 @@ repos:
       - id: uv-lock
         stages: ["manual"]
 
+  # Keeps the ruff version above the same as the one in uv.lock, which is the
+  # source of truth. To change it, update uv.lock, then run this hook:
+  #
+  #   uv lock --upgrade-package ruff
+  #   pre-commit run -a sync-with-uv
+  - repo: https://github.com/tsvikas/sync-with-uv
+    rev: v0.7.0
+    hooks:
+      - id: sync-with-uv
+
   - repo: https://github.com/google/yamlfmt
     rev: v0.21.0
     hooks:

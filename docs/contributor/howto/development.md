@@ -218,6 +218,17 @@ To set up pre-commit, follow these steps:
 - `pre-commit install` to enable it to run automatically for each commit
 - `pre-commit run -a`  to run it manually
 
+### Updating ruff
+
+The `ruff` version in `uv.lock` is the source of truth. The `sync-with-uv` pre-commit hook copies it to
+`.pre-commit-config.yaml`, so `uv run ruff` and pre-commit always use the same version. To update `ruff`:
+
+- `uv lock --upgrade-package ruff` to update `uv.lock`
+- `pre-commit run -a sync-with-uv` to update `.pre-commit-config.yaml` (the hook reports a failure when it changes the
+  file, which is expected)
+
+Do not edit the `ruff` version in `.pre-commit-config.yaml` by hand, because the hook will change it back.
+
 ## Type stubs
 
 We have included type stubs for the untyped `python-cmr` library, which we intend to eventually upstream.
